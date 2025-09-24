@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registrasi - Sistem Informasi Posyandu Kelurahan Loka</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="assets/css/style.css" rel="stylesheet" />
+  </head>
+  <body class="bg-light">
+    <div class="container">
+      <div class="row justify-content-center py-5">
+        <div class="col-md-10 col-lg-8">
+          <div
+            class="card shadow border-0 rounded"
+            style="max-width: 700px; margin-left: auto; margin-right: auto"
+          >
+            <div class="card-body p-5">
+              <div class="text-center mb-4">
+                <div class="login-icon text-white rounded-circle mx-auto mb-3">
+                  <img class="img-fluid" src="assets/img/logo.png" alt="Logo" />
+                </div>
+                <h2 class="fw-bold text-primary">Registrasi Pengguna</h2>
+                <p class="text-muted">
+                  Daftar untuk mengakses Sistem Posyandu Kelurahan Loka
+                </p>
+              </div>
+
+              <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>Catatan:</strong> Akun akan diaktivasi setelah
+                diverifikasi oleh Admin.
+              </div>
+
+              <form id="registerForm">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="namaLengkap" class="form-label"
+                      >Nama Lengkap *</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="namaLengkap"
+                      name="namaLengkap"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="username" class="form-label">Username *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="username"
+                      name="username"
+                      required
+                    />
+                    <div class="form-text">
+                      Username harus unik dan minimal 5 karakter
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">Email *</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="email"
+                      name="email"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="phone" class="form-label">No. Telepon *</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="phone"
+                      name="phone"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-12 mb-3">
+                    <label for="password" class="form-label">Password *</label>
+                    <div class="input-group">
+                      <input
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        name="password"
+                        required
+                      />
+                      <button
+                        class="btn btn-outline-secondary"
+                        type="button"
+                        id="togglePassword"
+                      >
+                        <i class="fas fa-eye"></i>
+                      </button>
+                    </div>
+                    <div class="form-text">Minimal 8 karakter</div>
+                  </div>
+                  <div class="col-12 mb-3">
+                    <label for="confirmPassword" class="form-label"
+                      >Konfirmasi Password *</label
+                    >
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="confirmPassword"
+                      name="confirmPassword"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="role" class="form-label"
+                    >Peran yang Diinginkan *</label
+                  >
+                  <select class="form-select" id="role" name="role" required>
+                    <option value="">Pilih Peran</option>
+                    <option value="kader">Kader Posyandu</option>
+                    <option value="ketua">Ketua Posyandu</option>
+                    <option value="staf">Staf Kelurahan</option>
+                  </select>
+                  <div class="form-text">
+                    Admin akan memverifikasi peran yang sesuai
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="alamat" class="form-label">Alamat</label>
+                  <textarea
+                    class="form-control"
+                    id="alamat"
+                    name="alamat"
+                    rows="2"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label for="posyandu" class="form-label">Posyandu</label>
+                  <select class="form-select" id="posyandu" name="posyandu">
+                    <option value="">Pilih Posyandu</option>
+                    <option value="posyandu1">Posyandu Melati</option>
+                    <option value="posyandu2">Posyandu Mawar</option>
+                    <option value="posyandu3">Posyandu Dahlia</option>
+                    <option value="posyandu4">Posyandu Anggrek</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="keterangan" class="form-label"
+                    >Keterangan Tambahan</label
+                  >
+                  <textarea
+                    class="form-control"
+                    id="keterangan"
+                    name="keterangan"
+                    rows="2"
+                    placeholder="Pengalaman, sertifikasi, atau informasi relevan lainnya"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3 form-check">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="agreement"
+                    required
+                  />
+                  <label class="form-check-label" for="agreement">
+                    Saya setuju dengan
+                    <a href="#" class="text-decoration-none"
+                      >syarat dan ketentuan</a
+                    >
+                    yang berlaku
+                  </label>
+                </div>
+
+                <div class="d-grid mb-3">
+                  <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-user-plus me-2"></i>Daftar Sekarang
+                  </button>
+                </div>
+              </form>
+
+              <hr class="my-4" />
+
+              <div class="text-center">
+                <p class="mb-2">Sudah memiliki akun?</p>
+                <a href="login.html" class="btn btn-outline-primary">
+                  <i class="fas fa-sign-in-alt me-2"></i>Masuk Sekarang
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-3">
+            <a href="index.html" class="text-decoration-none text-primary">
+              <i class="fas fa-arrow-left me-1"></i>Kembali ke Beranda
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title">
+              <i class="fas fa-check-circle me-2"></i>Registrasi Berhasil
+            </h5>
+          </div>
+          <div class="modal-body">
+            <div class="text-center">
+              <i class="fas fa-user-check text-success fa-4x mb-3"></i>
+              <h5>Terima kasih telah mendaftar!</h5>
+              <p class="text-muted">
+                Akun Anda telah terdaftar dan menunggu verifikasi dari Admin.
+                Anda akan dihubungi melalui email atau telepon untuk konfirmasi
+                lebih lanjut.
+              </p>
+              <hr />
+              <small class="text-muted">
+                <i class="fas fa-info-circle me-1"></i>
+                Proses verifikasi biasanya memakan waktu 1-2 hari kerja
+              </small>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="window.location.href='login.html'"
+            >
+              Kembali ke Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/register.js"></script>
+  </body>
+</html>

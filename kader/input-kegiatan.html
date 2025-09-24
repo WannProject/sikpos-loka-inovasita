@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input Kegiatan - Kader - Sistem Informasi Posyandu Desa Loka</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="../assets/css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-kader">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <img class="logo" src="../assets/img/logo.png" alt="Logo" />
+          SIKPOS-LOKA Kader
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="fas fa-user-circle me-1"></i>
+                Siti Aminah
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="profile.html"
+                    ><i class="fas fa-user me-2"></i>Profile</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#"
+                    ><i class="fas fa-cog me-2"></i>Pengaturan</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="../login.html"
+                    ><i class="fas fa-sign-out-alt me-2"></i>Logout</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar">
+          <div class="position-sticky pt-3">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="dashboard.html">
+                  <i class="fas fa-tachometer-alt"></i>
+                  Dashboard
+                </a>
+              </li>
+            </ul>
+
+            <h6 class="sidebar-heading">Kegiatan Posyandu</h6>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="data-peserta.html">
+                  <i class="fas fa-users"></i>
+                  Data Peserta
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="input-kegiatan.html">
+                  <i class="fas fa-weight"></i>
+                  Input Kegiatan
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="send-reminder.html">
+                  <i class="fas fa-bell"></i>
+                  Kirim Pengingat
+                </a>
+              </li>
+            </ul>
+
+            <h6 class="sidebar-heading">Laporan</h6>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="laporan.html">
+                  <i class="fas fa-chart-line"></i>
+                  Laporan
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+          <div
+            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
+          >
+            <h1 class="h2">Input Kegiatan Posyandu</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+              <div class="btn-group me-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary">
+                  <i class="fas fa-history me-1"></i>Riwayat
+                </button>
+              </div>
+              <button type="button" class="btn btn-sm btn-success">
+                <i class="fas fa-save me-1"></i>Simpan Sementara
+              </button>
+            </div>
+          </div>
+
+          <!-- Activity Type Selection -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="card shadow">
+                <div class="card-header">
+                  <h6 class="m-0 font-weight-bold text-primary">
+                    Jenis Kegiatan
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-3">
+                      <div
+                        class="card activity-card border-primary"
+                        data-activity="penimbangan"
+                      >
+                        <div class="card-body text-center">
+                          <i class="fas fa-weight fa-3x text-primary mb-2"></i>
+                          <h6>Penimbangan</h6>
+                          <small class="text-muted"
+                            >Input berat & tinggi badan</small
+                          >
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mb-3">
+                      <div
+                        class="card activity-card border-info"
+                        data-activity="imunisasi"
+                      >
+                        <div class="card-body text-center">
+                          <i class="fas fa-syringe fa-3x text-info mb-2"></i>
+                          <h6>Imunisasi</h6>
+                          <small class="text-muted">Catat data vaksinasi</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mb-3">
+                      <div
+                        class="card activity-card border-warning"
+                        data-activity="pemeriksaan"
+                      >
+                        <div class="card-body text-center">
+                          <i
+                            class="fas fa-stethoscope fa-3x text-warning mb-2"
+                          ></i>
+                          <h6>Pemeriksaan</h6>
+                          <small class="text-muted"
+                            >Keluhan & pemeriksaan</small
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Form -->
+          <div id="inputForm" style="display: none">
+            <!-- Participant Selection -->
+            <div class="card shadow mb-4">
+              <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">
+                  <i class="fas fa-user me-2"></i>Pilih Peserta
+                </h6>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="searchPeserta" class="form-label"
+                      >Cari Peserta</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="searchPeserta"
+                      placeholder="Ketik nama anak atau orang tua..."
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="pesertaSelect" class="form-label"
+                      >Atau Pilih dari Daftar</label
+                    >
+                    <select class="form-select" id="pesertaSelect">
+                      <option value="">-- Pilih Peserta --</option>
+                      <option value="1">Budi Kecil (Andi Wijaya)</option>
+                      <option value="2">Sari Kecil (Maya Sari)</option>
+                      <option value="3">Rina Kecil (Budi Santoso)</option>
+                      <option value="4">Ahmad Kecil (Siti Nurhaliza)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Selected Participant Info -->
+                <div
+                  id="selectedPeserta"
+                  class="alert alert-info"
+                  style="display: none"
+                >
+                  <div class="row">
+                    <div class="col-md-8">
+                      <h6 class="mb-1">Budi Kecil</h6>
+                      <small
+                        >Laki-laki, 2 tahun 10 bulan | Orang Tua: Andi
+                        Wijaya</small
+                      >
+                    </div>
+                    <div class="col-md-4 text-end">
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-primary"
+                        onclick="clearSelection()"
+                      >
+                        <i class="fas fa-times me-1"></i>Ganti
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity Forms -->
+            <!-- Penimbangan Form -->
+            <div
+              id="penimbanganForm"
+              class="activity-form card shadow mb-4"
+              style="display: none"
+            >
+              <div class="card-header bg-primary text-white">
+                <h6 class="m-0">
+                  <i class="fas fa-weight me-2"></i>Input Data Penimbangan
+                </h6>
+              </div>
+              <div class="card-body">
+                <form>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="tanggalTimbang" class="form-label"
+                        >Tanggal Penimbangan *</label
+                      >
+                      <input
+                        type="date"
+                        class="form-control"
+                        id="tanggalTimbang"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="waktuTimbang" class="form-label">Waktu</label>
+                      <input
+                        type="time"
+                        class="form-control"
+                        id="waktuTimbang"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-4 mb-3">
+                      <label for="beratBadan" class="form-label"
+                        >Berat Badan (kg) *</label
+                      >
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="beratBadan"
+                        step="0.1"
+                        min="0"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                      <label for="tinggiBadan" class="form-label"
+                        >Tinggi Badan (cm) *</label
+                      >
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="tinggiBadan"
+                        step="0.1"
+                        min="0"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                      <label for="lingkarKepala" class="form-label"
+                        >Lingkar Kepala (cm)</label
+                      >
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="lingkarKepala"
+                        step="0.1"
+                        min="0"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="statusGizi" class="form-label"
+                        >Status Gizi</label
+                      >
+                      <select class="form-select" id="statusGizi">
+                        <option value="">
+                          Otomatis berdasarkan perhitungan
+                        </option>
+                        <option value="baik">Gizi Baik</option>
+                        <option value="cukup">Gizi Cukup</option>
+                        <option value="kurang">Gizi Kurang</option>
+                        <option value="buruk">Gizi Buruk</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="statusPertumbuhan" class="form-label"
+                        >Status Pertumbuhan</label
+                      >
+                      <select class="form-select" id="statusPertumbuhan">
+                        <option value="naik">Naik</option>
+                        <option value="tetap">Tetap</option>
+                        <option value="turun">Turun</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="catatanTimbang" class="form-label"
+                      >Catatan Tambahan</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="catatanTimbang"
+                      rows="3"
+                      placeholder="Kondisi anak, keluhan, atau catatan khusus lainnya"
+                    ></textarea>
+                  </div>
+
+                  <div class="mb-3 form-check">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="vitaminA"
+                    />
+                    <label class="form-check-label" for="vitaminA">
+                      Diberikan Vitamin A
+                    </label>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Imunisasi Form -->
+            <div
+              id="imunisasiForm"
+              class="activity-form card shadow mb-4"
+              style="display: none"
+            >
+              <div class="card-header bg-info text-white">
+                <h6 class="m-0">
+                  <i class="fas fa-syringe me-2"></i>Input Data Imunisasi
+                </h6>
+              </div>
+              <div class="card-body">
+                <form>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="tanggalImunisasi" class="form-label"
+                        >Tanggal Imunisasi *</label
+                      >
+                      <input
+                        type="date"
+                        class="form-control"
+                        id="tanggalImunisasi"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="jenisVaksin" class="form-label"
+                        >Jenis Vaksin *</label
+                      >
+                      <select class="form-select" id="jenisVaksin" required>
+                        <option value="">-- Pilih Vaksin --</option>
+                        <option value="hepatitis-b">Hepatitis B</option>
+                        <option value="bcg">BCG</option>
+                        <option value="polio">Polio</option>
+                        <option value="dpt">DPT</option>
+                        <option value="hib">Hib</option>
+                        <option value="pcv">PCV</option>
+                        <option value="campak">Campak</option>
+                        <option value="mmr">MMR</option>
+                        <option value="varicella">Varicella</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-4 mb-3">
+                      <label for="dosisKe" class="form-label">Dosis ke-</label>
+                      <select class="form-select" id="dosisKe">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="booster">Booster</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                      <label for="lokasiSuntik" class="form-label"
+                        >Lokasi Suntikan</label
+                      >
+                      <select class="form-select" id="lokasiSuntik">
+                        <option value="lengan-kiri">Lengan Kiri</option>
+                        <option value="lengan-kanan">Lengan Kanan</option>
+                        <option value="paha-kiri">Paha Kiri</option>
+                        <option value="paha-kanan">Paha Kanan</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                      <label for="petugasImunisasi" class="form-label"
+                        >Petugas</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="petugasImunisasi"
+                        placeholder="Nama petugas"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="noBatch" class="form-label"
+                        >No. Batch Vaksin</label
+                      >
+                      <input type="text" class="form-control" id="noBatch" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="expiredDate" class="form-label"
+                        >Tanggal Kadaluarsa</label
+                      >
+                      <input
+                        type="date"
+                        class="form-control"
+                        id="expiredDate"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="reaksiImunisasi" class="form-label"
+                      >Reaksi Setelah Imunisasi</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="reaksiImunisasi"
+                      rows="2"
+                      placeholder="Demam, kemerahan, dll."
+                    ></textarea>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="jadwalSelanjutnya" class="form-label"
+                      >Jadwal Imunisasi Selanjutnya</label
+                    >
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="jadwalSelanjutnya"
+                    />
+                  </div>
+
+                  <div class="mb-3 form-check">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="statusLengkap"
+                    />
+                    <label class="form-check-label" for="statusLengkap">
+                      Status imunisasi dasar lengkap
+                    </label>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Pemeriksaan Form -->
+            <div
+              id="pemeriksaanForm"
+              class="activity-form card shadow mb-4"
+              style="display: none"
+            >
+              <div class="card-header bg-warning text-white">
+                <h6 class="m-0">
+                  <i class="fas fa-stethoscope me-2"></i>Input Data Pemeriksaan
+                </h6>
+              </div>
+              <div class="card-body">
+                <form>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="tanggalPeriksa" class="form-label"
+                        >Tanggal Pemeriksaan *</label
+                      >
+                      <input
+                        type="date"
+                        class="form-control"
+                        id="tanggalPeriksa"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="petugasPemeriksa" class="form-label"
+                        >Petugas Pemeriksa</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="petugasPemeriksa"
+                        placeholder="Nama petugas"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="keluhan" class="form-label">Keluhan *</label>
+                    <textarea
+                      class="form-control"
+                      id="keluhan"
+                      rows="3"
+                      placeholder="Keluhan yang disampaikan orang tua..."
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="suhuTubuh" class="form-label"
+                        >Suhu Tubuh (°C)</label
+                      >
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="suhuTubuh"
+                        step="0.1"
+                        min="30"
+                        max="45"
+                      />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="kondisiUmum" class="form-label"
+                        >Kondisi Umum</label
+                      >
+                      <select class="form-select" id="kondisiUmum">
+                        <option value="baik">Baik</option>
+                        <option value="cukup">Cukup</option>
+                        <option value="lemah">Lemah</option>
+                        <option value="sakit">Sakit</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="hasilPemeriksaan" class="form-label"
+                      >Hasil Pemeriksaan</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="hasilPemeriksaan"
+                      rows="3"
+                      placeholder="Hasil pemeriksaan fisik..."
+                    ></textarea>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="diagnosis" class="form-label"
+                      >Diagnosis/Kesimpulan</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="diagnosis"
+                      placeholder="Diagnosis sementara"
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="tindakan" class="form-label"
+                      >Tindakan/Saran</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="tindakan"
+                      rows="3"
+                      placeholder="Tindakan yang diberikan atau saran untuk orang tua..."
+                    ></textarea>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="obatDiberikan" class="form-label"
+                        >Obat yang Diberikan</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="obatDiberikan"
+                        placeholder="Nama obat (jika ada)"
+                      />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="rujukan" class="form-label">Rujukan</label>
+                      <select class="form-select" id="rujukan">
+                        <option value="">Tidak dirujuk</option>
+                        <option value="puskesmas">Puskesmas</option>
+                        <option value="rs">Rumah Sakit</option>
+                        <option value="dokter-spesialis">
+                          Dokter Spesialis
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="jadwalKontrol" class="form-label"
+                      >Jadwal Kontrol Selanjutnya</label
+                    >
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="jadwalKontrol"
+                    />
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-end mb-4">
+              <button
+                type="button"
+                class="btn btn-secondary me-2"
+                onclick="resetForm()"
+              >
+                <i class="fas fa-undo me-1"></i>Reset
+              </button>
+              <button type="button" class="btn btn-outline-success me-2">
+                <i class="fas fa-save me-1"></i>Simpan Draft
+              </button>
+              <button type="button" class="btn btn-success">
+                <i class="fas fa-check me-1"></i>Simpan Data
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Activities -->
+          <div class="card shadow">
+            <div class="card-header py-3">
+              <h6 class="m-0 font-weight-bold text-primary">
+                Kegiatan Hari Ini
+              </h6>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-sm">
+                  <thead>
+                    <tr>
+                      <th>Waktu</th>
+                      <th>Peserta</th>
+                      <th>Kegiatan</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>08:30</td>
+                      <td>Budi Kecil</td>
+                      <td>Penimbangan</td>
+                      <td><span class="badge bg-success">Selesai</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>09:15</td>
+                      <td>Sari Kecil</td>
+                      <td>Imunisasi DPT</td>
+                      <td><span class="badge bg-success">Selesai</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>10:00</td>
+                      <td>Ahmad Kecil</td>
+                      <td>Pemeriksaan</td>
+                      <td><span class="badge bg-warning">Draft</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-warning">
+                          <i class="fas fa-edit"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/input-kegiatan.js"></script>
+  </body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Kader - Sistem Informasi Posyandu Desa Loka</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="../assets/css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-kader">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <img class="logo" src="../assets/img/logo.png" alt="Logo" />
+          SIKPOS-LOKA Kader
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="fas fa-user-circle me-1"></i>
+                Siti Aminah
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="profile.html"
+                    ><i class="fas fa-user me-2"></i>Profile</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#"
+                    ><i class="fas fa-cog me-2"></i>Pengaturan</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="../login.html"
+                    ><i class="fas fa-sign-out-alt me-2"></i>Logout</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar">
+          <div class="position-sticky pt-3">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link active" href="dashboard.html">
+                  <i class="fas fa-tachometer-alt"></i>
+                  Dashboard
+                </a>
+              </li>
+            </ul>
+
+            <h6 class="sidebar-heading">Kegiatan Posyandu</h6>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="data-peserta.html">
+                  <i class="fas fa-users"></i>
+                  Data Peserta
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="input-kegiatan.html">
+                  <i class="fas fa-weight"></i>
+                  Input Kegiatan
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="send-reminder.html">
+                  <i class="fas fa-bell"></i>
+                  Kirim Pengingat
+                </a>
+              </li>
+            </ul>
+
+            <h6 class="sidebar-heading">Laporan</h6>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="laporan.html">
+                  <i class="fas fa-chart-line"></i>
+                  Laporan
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+          <div
+            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
+          >
+            <h1 class="h2">Dashboard Kader</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+              <div class="btn-group me-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary">
+                  <i class="fas fa-download me-1"></i>Export
+                </button>
+              </div>
+              <button type="button" class="btn btn-sm btn-success">
+                <i class="fas fa-sync me-1"></i>Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-4">
+              <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                      <div
+                        class="text-xs font-weight-bold text-primary text-uppercase mb-1"
+                      >
+                        Peserta Saya
+                      </div>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800">
+                        42
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <i class="fas fa-users fa-2x text-gray-300"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+              <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                      <div
+                        class="text-xs font-weight-bold text-success text-uppercase mb-1"
+                      >
+                        Kegiatan Bulan Ini
+                      </div>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800">
+                        8
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <i class="fas fa-calendar-check fa-2x text-gray-300"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+              <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                      <div
+                        class="text-xs font-weight-bold text-info text-uppercase mb-1"
+                      >
+                        Penimbangan
+                      </div>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800">
+                        124
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <i class="fas fa-weight fa-2x text-gray-300"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+              <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                      <div
+                        class="text-xs font-weight-bold text-warning text-uppercase mb-1"
+                      >
+                        Perlu Perhatian
+                      </div>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800">
+                        3
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <i
+                        class="fas fa-exclamation-triangle fa-2x text-gray-300"
+                      ></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Cards -->
+          <div class="row mb-4">
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="card text-white bg-primary">
+                <div class="card-body">
+                  <div class="card-text text-center">
+                    <i class="fas fa-user-plus fa-3x mb-2"></i>
+                    <h6>Tambah Peserta</h6>
+                    <small>Daftarkan peserta baru</small>
+                  </div>
+                </div>
+                <div class="card-footer text-center">
+                  <a href="data-peserta.html" class="btn btn-light btn-sm">
+                    <i class="fas fa-arrow-right me-1"></i>Mulai
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="card text-white bg-success">
+                <div class="card-body">
+                  <div class="card-text text-center">
+                    <i class="fas fa-weight fa-3x mb-2"></i>
+                    <h6>Input Penimbangan</h6>
+                    <small>Catat hasil penimbangan</small>
+                  </div>
+                </div>
+                <div class="card-footer text-center">
+                  <a href="input-kegiatan.html" class="btn btn-light btn-sm">
+                    <i class="fas fa-arrow-right me-1"></i>Mulai
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="card text-white bg-info">
+                <div class="card-body">
+                  <div class="card-text text-center">
+                    <i class="fas fa-syringe fa-3x mb-2"></i>
+                    <h6>Input Imunisasi</h6>
+                    <small>Catat data imunisasi</small>
+                  </div>
+                </div>
+                <div class="card-footer text-center">
+                  <a href="input-kegiatan.html" class="btn btn-light btn-sm">
+                    <i class="fas fa-arrow-right me-1"></i>Mulai
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="card text-white bg-warning">
+                <div class="card-body">
+                  <div class="card-text text-center">
+                    <i class="fas fa-bell fa-3x mb-2"></i>
+                    <h6>Kirim Pengingat</h6>
+                    <small>Notifikasi untuk peserta</small>
+                  </div>
+                </div>
+                <div class="card-footer text-center">
+                  <a href="send-reminder.html" class="btn btn-light btn-sm">
+                    <i class="fas fa-arrow-right me-1"></i>Mulai
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activities and Upcoming Schedule -->
+          <div class="row">
+            <div class="col-lg-6 mb-4">
+              <div class="card shadow">
+                <div class="card-header py-3">
+                  <h6 class="m-0 font-weight-bold text-primary">
+                    Jadwal Posyandu Terdekat
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <div class="timeline">
+                    <div class="timeline-item">
+                      <div class="timeline-marker bg-warning"></div>
+                      <div class="timeline-content">
+                        <h6 class="timeline-title">Posyandu Melati</h6>
+                        <p class="timeline-description">
+                          15 November 2024, 08:00-12:00
+                        </p>
+                        <small class="text-muted">Balai Desa RT 01</small>
+                        <div class="mt-2">
+                          <span class="badge bg-warning">3 hari lagi</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="timeline-item">
+                      <div class="timeline-marker bg-info"></div>
+                      <div class="timeline-content">
+                        <h6 class="timeline-title">Posyandu Mawar</h6>
+                        <p class="timeline-description">
+                          22 November 2024, 08:00-12:00
+                        </p>
+                        <small class="text-muted">Balai Desa RT 02</small>
+                        <div class="mt-2">
+                          <span class="badge bg-info">10 hari lagi</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="timeline-item">
+                      <div class="timeline-marker bg-secondary"></div>
+                      <div class="timeline-content">
+                        <h6 class="timeline-title">Posyandu Dahlia</h6>
+                        <p class="timeline-description">
+                          29 November 2024, 08:00-12:00
+                        </p>
+                        <small class="text-muted">Balai Desa RT 03</small>
+                        <div class="mt-2">
+                          <span class="badge bg-secondary">17 hari lagi</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 mb-4">
+              <div class="card shadow">
+                <div class="card-header py-3">
+                  <h6 class="m-0 font-weight-bold text-primary">
+                    Peserta yang Perlu Perhatian
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <div class="list-group list-group-flush">
+                    <div
+                      class="list-group-item d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h6 class="mb-1">Anak: Budi Kecil</h6>
+                        <small>Berat badan turun 2 bulan berturut-turut</small>
+                      </div>
+                      <span class="badge bg-danger rounded-pill">Urgent</span>
+                    </div>
+                    <div
+                      class="list-group-item d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h6 class="mb-1">Ibu: Sari Melati</h6>
+                        <small
+                          >Kehamilan trimester 3, perlu pemeriksaan rutin</small
+                        >
+                      </div>
+                      <span class="badge bg-warning rounded-pill"
+                        >Perhatian</span
+                      >
+                    </div>
+                    <div
+                      class="list-group-item d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h6 class="mb-1">Anak: Rina Kecil</h6>
+                        <small>Imunisasi DPT belum lengkap</small>
+                      </div>
+                      <span class="badge bg-info rounded-pill"
+                        >Tindak Lanjut</span
+                      >
+                    </div>
+                  </div>
+                  <div class="text-center mt-3">
+                    <a
+                      href="data-peserta.html"
+                      class="btn btn-outline-primary btn-sm"
+                    >
+                      Lihat Semua Peserta
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Charts -->
+          <div class="row">
+            <div class="col-lg-8 mb-4">
+              <div class="card shadow">
+                <div class="card-header py-3">
+                  <h6 class="m-0 font-weight-bold text-primary">
+                    Grafik Pertumbuhan Balita
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <canvas id="growthChart" width="100" height="40"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 mb-4">
+              <div class="card shadow">
+                <div class="card-header py-3">
+                  <h6 class="m-0 font-weight-bold text-primary">
+                    Aktivitas Hari Ini
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <div class="text-center">
+                    <h4 class="text-success">12</h4>
+                    <p class="text-muted mb-1">Penimbangan</p>
+                  </div>
+                  <div class="text-center mt-3">
+                    <h4 class="text-info">8</h4>
+                    <p class="text-muted mb-1">Imunisasi</p>
+                  </div>
+                  <div class="text-center mt-3">
+                    <h4 class="text-warning">5</h4>
+                    <p class="text-muted mb-1">Konsultasi</p>
+                  </div>
+                  <div class="text-center mt-3">
+                    <a
+                      href="input-kegiatan.html"
+                      class="btn btn-primary btn-sm"
+                    >
+                      Input Kegiatan Baru
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../assets/js/kader-dashboard.js"></script>
+  </body>
+</html>

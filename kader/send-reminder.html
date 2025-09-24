@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kirim Pengingat - Kader - Sistem Informasi Posyandu Desa Loka</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="../assets/css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-kader">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <img class="logo" src="../assets/img/logo.png" alt="Logo" />
+          SIKPOS-LOKA Kader
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="fas fa-user-circle me-1"></i>
+                Siti Aminah
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="profile.html"
+                    ><i class="fas fa-user me-2"></i>Profile</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#"
+                    ><i class="fas fa-cog me-2"></i>Pengaturan</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="../login.html"
+                    ><i class="fas fa-sign-out-alt me-2"></i>Logout</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar">
+          <div class="position-sticky pt-3">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="dashboard.html">
+                  <i class="fas fa-tachometer-alt"></i>
+                  Dashboard
+                </a>
+              </li>
+            </ul>
+
+            <h6 class="sidebar-heading">Kegiatan Posyandu</h6>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="data-peserta.html">
+                  <i class="fas fa-users"></i>
+                  Data Peserta
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="input-kegiatan.html">
+                  <i class="fas fa-weight"></i>
+                  Input Kegiatan
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="send-reminder.html">
+                  <i class="fas fa-bell"></i>
+                  Kirim Pengingat
+                </a>
+              </li>
+            </ul>
+
+            <h6 class="sidebar-heading">Laporan</h6>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="laporan.html">
+                  <i class="fas fa-chart-line"></i>
+                  Laporan
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+          <div
+            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
+          >
+            <h1 class="h2">Kirim Pengingat</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+              <button type="button" class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-history me-1"></i>Riwayat Pengiriman
+              </button>
+            </div>
+          </div>
+
+          <!-- Reminder Type Selection -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="card shadow">
+                <div class="card-header">
+                  <h6 class="m-0 font-weight-bold text-primary">
+                    Jenis Pengingat
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-3">
+                      <div
+                        class="card reminder-card border-primary"
+                        data-reminder="jadwal"
+                      >
+                        <div class="card-body text-center">
+                          <i
+                            class="fas fa-calendar-alt fa-3x text-primary mb-2"
+                          ></i>
+                          <h6>Jadwal Posyandu</h6>
+                          <small class="text-muted"
+                            >Pengingat kegiatan mendatang</small
+                          >
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mb-3">
+                      <div
+                        class="card reminder-card border-info"
+                        data-reminder="imunisasi"
+                      >
+                        <div class="card-body text-center">
+                          <i class="fas fa-syringe fa-3x text-info mb-2"></i>
+                          <h6>Jadwal Imunisasi</h6>
+                          <small class="text-muted">Pengingat vaksinasi</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mb-3">
+                      <div
+                        class="card reminder-card border-warning"
+                        data-reminder="kontrol"
+                      >
+                        <div class="card-body text-center">
+                          <i class="fas fa-user-md fa-3x text-warning mb-2"></i>
+                          <h6>Kontrol Kesehatan</h6>
+                          <small class="text-muted"
+                            >Tindak lanjut pemeriksaan</small
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Send Section -->
+          <div class="row mb-4">
+            <div class="col-lg-6 mb-4">
+              <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                  <h6 class="m-0">
+                    <i class="fas fa-bolt me-2"></i>Kirim Cepat
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <div class="list-group list-group-flush">
+                    <a
+                      href="#"
+                      class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                      onclick="quickSend('posyandu-besok')"
+                    >
+                      <div>
+                        <h6 class="mb-1">Posyandu Besok</h6>
+                        <small>Kirim ke semua peserta yang terdaftar</small>
+                      </div>
+                      <span class="badge bg-primary rounded-pill"
+                        >42 orang</span
+                      >
+                    </a>
+
+                    <a
+                      href="#"
+                      class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                      onclick="quickSend('imunisasi-terlambat')"
+                    >
+                      <div>
+                        <h6 class="mb-1">Imunisasi Terlambat</h6>
+                        <small>Anak yang belum lengkap imunisasinya</small>
+                      </div>
+                      <span class="badge bg-warning rounded-pill">5 orang</span>
+                    </a>
+
+                    <a
+                      href="#"
+                      class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                      onclick="quickSend('kontrol-khusus')"
+                    >
+                      <div>
+                        <h6 class="mb-1">Kontrol Khusus</h6>
+                        <small>Peserta yang perlu pemeriksaan lanjutan</small>
+                      </div>
+                      <span class="badge bg-danger rounded-pill">3 orang</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 mb-4">
+              <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                  <h6 class="m-0">
+                    <i class="fas fa-chart-pie me-2"></i>Statistik Pengingat
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <div class="row text-center">
+                    <div class="col-4">
+                      <h4 class="text-primary">24</h4>
+                      <small class="text-muted">Hari ini</small>
+                    </div>
+                    <div class="col-4">
+                      <h4 class="text-success">156</h4>
+                      <small class="text-muted">Minggu ini</small>
+                    </div>
+                    <div class="col-4">
+                      <h4 class="text-info">89%</h4>
+                      <small class="text-muted">Dibaca</small>
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="text-center">
+                    <button class="btn btn-outline-info btn-sm">
+                      <i class="fas fa-chart-bar me-1"></i>Lihat Detail
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Reminder Form -->
+          <div id="reminderForm" style="display: none">
+            <div class="card shadow mb-4">
+              <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">
+                  <i class="fas fa-edit me-2"></i>Buat Pengingat Custom
+                </h6>
+              </div>
+              <div class="card-body">
+                <form>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="reminderType" class="form-label"
+                        >Jenis Pengingat</label
+                      >
+                      <select class="form-select" id="reminderType" required>
+                        <option value="">-- Pilih Jenis --</option>
+                        <option value="jadwal">Jadwal Posyandu</option>
+                        <option value="imunisasi">Jadwal Imunisasi</option>
+                        <option value="kontrol">Kontrol Kesehatan</option>
+                        <option value="umum">Pengumuman Umum</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="reminderDate" class="form-label"
+                        >Tanggal Pengingat</label
+                      >
+                      <input
+                        type="date"
+                        class="form-control"
+                        id="reminderDate"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="reminderTitle" class="form-label"
+                      >Judul Pengingat</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="reminderTitle"
+                      placeholder="Contoh: Posyandu Melati - 15 November 2024"
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="reminderMessage" class="form-label"
+                      >Pesan Pengingat</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="reminderMessage"
+                      rows="4"
+                      placeholder="Tulis pesan pengingat di sini..."
+                    ></textarea>
+                    <div class="form-text">
+                      Pesan akan dikirim melalui sistem notifikasi internal
+                    </div>
+                  </div>
+
+                  <!-- Recipient Selection -->
+                  <div class="mb-3">
+                    <label class="form-label">Penerima</label>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="radio"
+                            name="recipient"
+                            id="allParticipants"
+                            value="all"
+                          />
+                          <label class="form-check-label" for="allParticipants">
+                            Semua Peserta (42 orang)
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="radio"
+                            name="recipient"
+                            id="selectedParticipants"
+                            value="selected"
+                          />
+                          <label
+                            class="form-check-label"
+                            for="selectedParticipants"
+                          >
+                            Pilih Peserta Tertentu
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="radio"
+                            name="recipient"
+                            id="balitaOnly"
+                            value="balita"
+                          />
+                          <label class="form-check-label" for="balitaOnly">
+                            Hanya Balita (32 orang)
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="radio"
+                            name="recipient"
+                            id="ibuHamilOnly"
+                            value="ibu-hamil"
+                          />
+                          <label class="form-check-label" for="ibuHamilOnly">
+                            Hanya Ibu Hamil (10 orang)
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Selected Participants (shown when "selected" is chosen) -->
+                  <div
+                    id="participantSelection"
+                    class="mb-3"
+                    style="display: none"
+                  >
+                    <label class="form-label">Pilih Peserta:</label>
+                    <div
+                      class="border rounded p-3"
+                      style="max-height: 200px; overflow-y: auto"
+                    >
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          value="1"
+                          id="participant1"
+                        />
+                        <label class="form-check-label" for="participant1">
+                          Budi Kecil (Andi Wijaya)
+                        </label>
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          value="2"
+                          id="participant2"
+                        />
+                        <label class="form-check-label" for="participant2">
+                          Sari Kecil (Maya Sari)
+                        </label>
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          value="3"
+                          id="participant3"
+                        />
+                        <label class="form-check-label" for="participant3">
+                          Rina Kecil (Budi Santoso)
+                        </label>
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          value="4"
+                          id="participant4"
+                        />
+                        <label class="form-check-label" for="participant4">
+                          Ahmad Kecil (Siti Nurhaliza)
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="scheduleSend" class="form-label"
+                        >Jadwal Pengiriman</label
+                      >
+                      <select class="form-select" id="scheduleSend">
+                        <option value="now">Kirim Sekarang</option>
+                        <option value="schedule">Jadwalkan Pengiriman</option>
+                      </select>
+                    </div>
+                    <div
+                      class="col-md-6 mb-3"
+                      id="scheduleDateTime"
+                      style="display: none"
+                    >
+                      <label for="sendDateTime" class="form-label"
+                        >Tanggal & Waktu Kirim</label
+                      >
+                      <input
+                        type="datetime-local"
+                        class="form-control"
+                        id="sendDateTime"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mb-3 form-check">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="followUp"
+                    />
+                    <label class="form-check-label" for="followUp">
+                      Kirim pengingat ulang jika tidak ada respon dalam 24 jam
+                    </label>
+                  </div>
+
+                  <div class="text-end">
+                    <button
+                      type="button"
+                      class="btn btn-secondary me-2"
+                      onclick="resetReminderForm()"
+                    >
+                      <i class="fas fa-undo me-1"></i>Reset
+                    </button>
+                    <button type="button" class="btn btn-outline-success me-2">
+                      <i class="fas fa-eye me-1"></i>Preview
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                      <i class="fas fa-paper-plane me-1"></i>Kirim Pengingat
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Reminders -->
+          <div class="card shadow">
+            <div class="card-header py-3">
+              <h6 class="m-0 font-weight-bold text-primary">
+                Pengingat Terakhir
+              </h6>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-sm">
+                  <thead>
+                    <tr>
+                      <th>Tanggal Kirim</th>
+                      <th>Judul</th>
+                      <th>Penerima</th>
+                      <th>Status</th>
+                      <th>Dibaca</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>12/11/2024 14:30</td>
+                      <td>Posyandu Melati - 15 November</td>
+                      <td>Semua Peserta (42)</td>
+                      <td><span class="badge bg-success">Terkirim</span></td>
+                      <td>35/42 (83%)</td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          data-bs-toggle="modal"
+                          data-bs-target="#viewReminderModal"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>10/11/2024 09:00</td>
+                      <td>Imunisasi DPT - Budi Kecil</td>
+                      <td>Andi Wijaya (1)</td>
+                      <td><span class="badge bg-success">Terkirim</span></td>
+                      <td>1/1 (100%)</td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>08/11/2024 16:45</td>
+                      <td>Kontrol Gizi - Anak BGM</td>
+                      <td>Grup Khusus (3)</td>
+                      <td><span class="badge bg-success">Terkirim</span></td>
+                      <td>2/3 (67%)</td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>15/11/2024 07:00</td>
+                      <td>Reminder Posyandu Mawar</td>
+                      <td>Semua Peserta (42)</td>
+                      <td><span class="badge bg-warning">Terjadwal</span></td>
+                      <td>-</td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-warning">
+                          <i class="fas fa-edit"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- View Reminder Modal -->
+    <div class="modal fade" id="viewReminderModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-bell me-2"></i>Detail Pengingat
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <strong>Judul:</strong> Posyandu Melati - 15 November
+              </div>
+              <div class="col-md-6">
+                <strong>Dikirim:</strong> 12 November 2024, 14:30
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <strong>Pesan:</strong>
+              <div class="border rounded p-3 mt-2">
+                Assalamualaikum Bunda,<br /><br />
+                Mengingatkan jadwal Posyandu Melati pada:<br />
+                📅 Hari/Tanggal: Jumat, 15 November 2024<br />
+                🕰️ Waktu: 08:00 - 12:00 WIB<br />
+                📍 Lokasi: Balai Desa RT 01<br /><br />
+                Kegiatan meliputi:<br />
+                ✅ Penimbangan balita<br />
+                ✅ Imunisasi<br />
+                ✅ Pemeriksaan kesehatan<br />
+                ✅ Konseling gizi<br /><br />
+                Harap membawa KMS/Buku KIA dan datang tepat waktu.<br /><br />
+                Terima kasih 🙏
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6"><strong>Penerima:</strong> 42 peserta</div>
+              <div class="col-md-6">
+                <strong>Status Baca:</strong> 35/42 (83%)
+              </div>
+            </div>
+
+            <hr />
+
+            <h6>Detail Penerima:</h6>
+            <div class="table-responsive">
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Status</th>
+                    <th>Dibaca</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Andi Wijaya (Budi Kecil)</td>
+                    <td><span class="badge bg-success">Dibaca</span></td>
+                    <td>12/11 15:20</td>
+                  </tr>
+                  <tr>
+                    <td>Maya Sari (Sari Kecil)</td>
+                    <td><span class="badge bg-success">Dibaca</span></td>
+                    <td>12/11 16:45</td>
+                  </tr>
+                  <tr>
+                    <td>Budi Santoso (Rina Kecil)</td>
+                    <td><span class="badge bg-warning">Belum dibaca</span></td>
+                    <td>-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Tutup
+            </button>
+            <button type="button" class="btn btn-warning">
+              <i class="fas fa-redo me-1"></i>Kirim Ulang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/send-reminder.js"></script>
+  </body>
+</html>

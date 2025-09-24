@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Sistem Informasi Posyandu Kelurahan Loka</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="assets/css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img class="logo" src="assets/img/logo.png" alt="Logo" />
+          SIKPOS-LOKA
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#beranda">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#feature">Fitur Unggulan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#tentang">Tentang</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">
+                <i class="fas fa-sign-in-alt me-1"></i>Login
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h1 class="display-4 fw-bold mb-4">
+              Sistem Informasi Kegiatan Posyandu Kelurahan Loka
+            </h1>
+            <p class="lead mb-4">
+              Platform digital untuk mengelola kegiatan Posyandu dengan mudah
+              dan efisien. Membantu pencatatan data peserta, jadwal kegiatan,
+              dan pelaporan kesehatan masyarakat.
+            </p>
+            <div class="d-flex gap-3 flex-wrap">
+              <a href="login.html" class="btn btn-light btn-lg">
+                <i class="fas fa-sign-in-alt me-2"></i>Masuk Sistem
+              </a>
+              <a href="register.html" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-user-plus me-2"></i>Daftar
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-6 mt-5 mt-lg-0">
+            <div class="text-center">
+              <img
+                class="hero-img img-fluid"
+                src="assets/img/hero.png"
+                alt="Hero Image"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="feature" class="py-5 bg-white">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-12 text-center section-heading">
+            <h2>Fitur Unggulan</h2>
+            <p class="lead text-muted mb-0">
+              Solusi lengkap untuk manajemen Posyandu modern
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="card feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <h5>Manajemen Pengguna</h5>
+              <p class="card-text text-muted">
+                Kelola pengguna dengan 4 tingkat akses: Admin, Kader, Ketua, dan
+                Staf Kelurahan
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-baby"></i>
+              </div>
+              <h5>Data Peserta</h5>
+              <p class="card-text text-muted">
+                Pencatatan data ibu hamil, balita, dan anak dengan sistem yang
+                terorganisir
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-weight"></i>
+              </div>
+              <h5>Input Kegiatan</h5>
+              <p class="card-text text-muted">
+                Catat hasil penimbangan, imunisasi, dan pemeriksaan kesehatan
+                secara digital
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-chart-bar"></i>
+              </div>
+              <h5>Laporan</h5>
+              <p class="card-text text-muted">
+                Generate laporan bulanan dan statistik untuk keperluan
+                administrasi
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Roles Section -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-12 text-center section-heading">
+            <h2>Akses Berdasarkan Peran</h2>
+            <p class="lead text-muted mb-0">
+              Setiap pengguna memiliki akses yang sesuai dengan tugasnya
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="card role-card">
+              <div class="card-header">
+                <i class="fas fa-user-cog fa-2x mb-2"></i>
+                <h5 class="mb-0">Admin</h5>
+              </div>
+              <div class="card-body">
+                <ul class="list-unstyled">
+                  <li>
+                    <i class="fas fa-check me-2"></i>Kelola semua pengguna
+                  </li>
+                  <li>
+                    <i class="fas fa-check me-2"></i>Kelola jadwal & pengumuman
+                  </li>
+                  <li>
+                    <i class="fas fa-check me-2"></i>Lihat semua data & laporan
+                  </li>
+                  <li><i class="fas fa-check me-2"></i>Backup data</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card role-card">
+              <div class="card-header">
+                <i class="fas fa-user-nurse fa-2x mb-2"></i>
+                <h5 class="mb-0">Kader</h5>
+              </div>
+              <div class="card-body">
+                <ul class="list-unstyled">
+                  <li><i class="fas fa-check me-2"></i>Input data peserta</li>
+                  <li>
+                    <i class="fas fa-check me-2"></i>Input hasil penimbangan
+                  </li>
+                  <li><i class="fas fa-check me-2"></i>Input data imunisasi</li>
+                  <li><i class="fas fa-check me-2"></i>Kirim pengingat</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card role-card">
+              <div class="card-header">
+                <i class="fas fa-user-tie fa-2x mb-2"></i>
+                <h5 class="mb-0">Ketua Posyandu</h5>
+              </div>
+              <div class="card-body">
+                <ul class="list-unstyled">
+                  <li>
+                    <i class="fas fa-check me-2"></i>Lihat semua data Posyandu
+                  </li>
+                  <li>
+                    <i class="fas fa-check me-2"></i>Lihat laporan lengkap
+                  </li>
+                  <li><i class="fas fa-check me-2"></i>Buat pengumuman</li>
+                  <li><i class="fas fa-check me-2"></i>Export laporan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card role-card">
+              <div class="card-header">
+                <i class="fas fa-building fa-2x mb-2"></i>
+                <h5 class="mb-0">Staf Kelurahan</h5>
+              </div>
+              <div class="card-body">
+                <ul class="list-unstyled">
+                  <li>
+                    <i class="fas fa-check me-2"></i>Lihat laporan & statistik
+                  </li>
+                  <li>
+                    <i class="fas fa-check me-2"></i>Export data administrasi
+                  </li>
+                  <li><i class="fas fa-check me-2"></i>Statistik wilayah</li>
+                  <li><i class="fas fa-check me-2"></i>Data untuk kecamatan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="section-heading text-start mb-4">
+              <h2>Tentang Sistem</h2>
+              <p class="lead text-muted mb-0">
+                Sistem Informasi Posyandu Kelurahan Loka dirancang untuk
+                memudahkan pengelolaan kegiatan Posyandu dengan teknologi modern
+                yang mudah digunakan.
+              </p>
+            </div>
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="d-flex align-items-start">
+                  <div class="about-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-1">Responsive Design</h6>
+                    <small class="text-muted"
+                      >Akses dari berbagai perangkat</small
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="d-flex align-items-start">
+                  <div class="about-icon">
+                    <i class="fas fa-shield-alt"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-1">Keamanan Data</h6>
+                    <small class="text-muted"
+                      >Data terlindungi dengan baik</small
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="d-flex align-items-start">
+                  <div class="about-icon">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-1">Real-time</h6>
+                    <small class="text-muted"
+                      >Update data secara langsung</small
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="d-flex align-items-start">
+                  <div class="about-icon">
+                    <i class="fas fa-download"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-1">Export Data</h6>
+                    <small class="text-muted">Export ke Excel/PDF</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 mt-5 mt-lg-0">
+            <div class="text-center">
+              <img
+                class="img-fluid"
+                style="max-width: 250px"
+                src="assets/img/phone.png"
+                alt="phone"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-light pt-5 pb-3 mt-5">
+      <div class="container">
+        <div class="row justify-content-between align-items-center mb-4">
+          <div class="col-md-6 mb-4 mb-md-0">
+            <div class="d-flex align-items-center mb-2">
+              <img
+                class="logo me-2"
+                src="assets/img/logo.png"
+                alt="Logo"
+                style="width: 40px; height: auto"
+              />
+              <span class="h5 mb-0">SIKPOS-LOKA</span>
+            </div>
+            <p class="small mb-2">
+              Sistem Informasi Posyandu untuk pelayanan kesehatan masyarakat
+              yang lebih baik.
+            </p>
+            <p class="small mb-0">
+              <i class="fas fa-map-marker-alt me-2"></i>Loka Kec. Ujung Bulu
+              Kabupaten Bulukumba Sulawesi Selatan
+            </p>
+            <p class="small mb-0">
+              <i class="fas fa-envelope me-2"></i>info@posyanduloka.id
+            </p>
+            <p class="small mb-0">
+              <i class="fas fa-phone me-2"></i>(0411) 1234567
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <h6 class="mb-3">Navigasi</h6>
+            <ul class="list-unstyled small">
+              <li>
+                <a href="#beranda" class="text-light text-decoration-none"
+                  >Beranda</a
+                >
+              </li>
+              <li>
+                <a href="#feature" class="text-light text-decoration-none"
+                  >Fitur Unggulan</a
+                >
+              </li>
+              <li>
+                <a href="#tentang" class="text-light text-decoration-none"
+                  >Tentang</a
+                >
+              </li>
+              <li>
+                <a href="login.html" class="text-light text-decoration-none"
+                  >Login</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <hr class="border-secondary mb-3" />
+        <div class="row">
+          <div class="col-12 text-center">
+            <small class="mb-0"
+              >&copy; 2025 Posyandu Kelurahan Loka. All rights reserved.</small
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

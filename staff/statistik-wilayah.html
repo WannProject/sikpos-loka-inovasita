@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Statistik Wilayah - Staff Kelurahan</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="../assets/css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-staff">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <img class="logo" src="../assets/img/logo.png" alt="Logo" />
+          SIKPOS-LOKA Staff
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="fas fa-user-circle me-1"></i>
+                Budi Santoso
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="profile.html"
+                    ><i class="fas fa-user me-2"></i>Profile</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#"
+                    ><i class="fas fa-cog me-2"></i>Pengaturan</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="../login.html"
+                    ><i class="fas fa-sign-out-alt me-2"></i>Logout</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar">
+          <div class="position-sticky pt-3">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="dashboard.html">
+                  <i class="fas fa-tachometer-alt"></i>
+                  Dashboard
+                </a>
+              </li>
+            </ul>
+
+            <h6 class="sidebar-heading">Laporan</h6>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="laporan-kelurahan.html">
+                  <i class="fas fa-file-alt"></i>
+                  Laporan Kelurahan
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="statistik-wilayah.html">
+                  <i class="fas fa-chart-pie"></i>
+                  Statistik Wilayah
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+          <div
+            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
+          >
+            <h1 class="h2">Statistik Wilayah</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+              <div class="btn-group me-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary">
+                  <i class="fas fa-download me-1"></i>Export Data
+                </button>
+              </div>
+              <button type="button" class="btn btn-sm btn-info">
+                <i class="fas fa-sync me-1"></i>Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Section -->
+          <div class="card shadow mb-4">
+            <div class="card-header py-3">
+              <h6 class="m-0 font-weight-bold text-primary">
+                Filter Statistik
+              </h6>
+            </div>
+            <div class="card-body">
+              <form>
+                <div class="row">
+                  <div class="col-md-3 mb-3">
+                    <label for="statisticType" class="form-label"
+                      >Jenis Statistik</label
+                    >
+                    <select class="form-select" id="statisticType">
+                      <option value="participant">Peserta</option>
+                      <option value="activity">Kegiatan</option>
+                      <option value="growth">Pertumbuhan</option>
+                      <option value="immunization">Imunisasi</option>
+                      <option value="pregnancy">Kehamilan</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label for="timePeriod" class="form-label"
+                      >Periode Waktu</label
+                    >
+                    <select class="form-select" id="timePeriod">
+                      <option value="monthly">Bulanan</option>
+                      <option value="quarterly">Triwulan</option>
+                      <option value="annual">Tahunan</option>
+                      <option value="custom">Custom</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label for="startDate" class="form-label"
+                      >Tanggal Mulai</label
+                    >
+                    <input type="date" class="form-control" id="startDate" />
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label for="endDate" class="form-label"
+                      >Tanggal Akhir</label
+                    >
+                    <input type="date" class="form-control" id="endDate" />
+                  </div>
+                </div>
+                <div class="d-flex justify-content-end">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-filter me-1"></i>Terapkan Filter
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Charts Section -->
+          <div class="row">
+            <div class="col-lg-6 mb-4">
+              <div class="card shadow">
+                <div class="card-header py-3">
+                  <h6 class="m-0 font-weight-bold text-primary">
+                    Distribusi Peserta Berdasarkan Usia
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <canvas
+                    id="ageDistributionChart"
+                    width="100%"
+                    height="50"
+                  ></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 mb-4">
+              <div class="card shadow">
+                <div class="card-header py-3">
+                  <h6 class="m-0 font-weight-bold text-primary">
+                    Kehadiran Posyandu per Bulan
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <canvas
+                    id="attendanceChart"
+                    width="100%"
+                    height="50"
+                  ></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-lg-6 mb-4">
+              <div class="card shadow">
+                <div class="card-header py-3">
+                  <h6 class="m-0 font-weight-bold text-primary">
+                    Statistik Imunisasi
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <canvas
+                    id="immunizationChart"
+                    width="100%"
+                    height="50"
+                  ></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 mb-4">
+              <div class="card shadow">
+                <div class="card-header py-3">
+                  <h6 class="m-0 font-weight-bold text-primary">
+                    Statistik Pertumbuhan Balita
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <canvas id="growthChart" width="100%" height="50"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Tables -->
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="card shadow">
+                <div
+                  class="card-header py-3 d-flex justify-content-between align-items-center"
+                >
+                  <h6 class="m-0 font-weight-bold text-primary">
+                    Data Statistik Lengkap
+                  </h6>
+                  <div class="input-group" style="width: 300px">
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Cari data statistik..."
+                    />
+                    <button class="btn btn-outline-secondary" type="button">
+                      <i class="fas fa-search"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table
+                      class="table table-bordered"
+                      width="100%"
+                      cellspacing="0"
+                    >
+                      <thead>
+                        <tr>
+                          <th>Indikator</th>
+                          <th>Nilai</th>
+                          <th>Tren</th>
+                          <th>Target</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Jumlah Peserta Aktif</td>
+                          <td>324</td>
+                          <td>
+                            <i class="fas fa-arrow-up text-success"></i> 5%
+                          </td>
+                          <td>310</td>
+                          <td>
+                            <span class="badge bg-success"
+                              >Memenuhi Target</span
+                            >
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Kehadiran Rata-rata</td>
+                          <td>82%</td>
+                          <td>
+                            <i class="fas fa-arrow-down text-danger"></i> 2%
+                          </td>
+                          <td>85%</td>
+                          <td>
+                            <span class="badge bg-warning"
+                              >Perlu Perhatian</span
+                            >
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Imunisasi Lengkap</td>
+                          <td>92%</td>
+                          <td>
+                            <i class="fas fa-arrow-up text-success"></i> 3%
+                          </td>
+                          <td>90%</td>
+                          <td>
+                            <span class="badge bg-success"
+                              >Memenuhi Target</span
+                            >
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Gizi Buruk</td>
+                          <td>2.5%</td>
+                          <td>
+                            <i class="fas fa-arrow-down text-success"></i> 0.5%
+                          </td>
+                          <td>&lt;3%</td>
+                          <td>
+                            <span class="badge bg-success"
+                              >Memenuhi Target</span
+                            >
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Pemeriksaan Kehamilan</td>
+                          <td>95%</td>
+                          <td>
+                            <i class="fas fa-arrow-up text-success"></i> 4%
+                          </td>
+                          <td>90%</td>
+                          <td>
+                            <span class="badge bg-success"
+                              >Memenuhi Target</span
+                            >
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      // Age distribution chart
+      const ageCtx = document
+        .getElementById("ageDistributionChart")
+        .getContext("2d");
+      const ageChart = new Chart(ageCtx, {
+        type: "bar",
+        data: {
+          labels: [
+            "0-1 tahun",
+            "1-2 tahun",
+            "2-3 tahun",
+            "3-5 tahun",
+            "Ibu Hamil",
+          ],
+          datasets: [
+            {
+              label: "Jumlah Peserta",
+              data: [65, 42, 38, 72, 42],
+              backgroundColor: [
+                "rgba(255, 99, 132, 0.2)",
+                "rgba(54, 162, 235, 0.2)",
+                "rgba(255, 206, 86, 0.2)",
+                "rgba(75, 192, 192, 0.2)",
+                "rgba(153, 102, 255, 0.2)",
+              ],
+              borderColor: [
+                "rgba(255, 99, 132, 1)",
+                "rgba(54, 162, 235, 1)",
+                "rgba(255, 206, 86, 1)",
+                "rgba(75, 192, 192, 1)",
+                "rgba(153, 102, 255, 1)",
+              ],
+              borderWidth: 1,
+            },
+          ],
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true,
+            },
+          },
+        },
+      });
+
+      // Attendance chart
+      const attCtx = document
+        .getElementById("attendanceChart")
+        .getContext("2d");
+      const attChart = new Chart(attCtx, {
+        type: "line",
+        data: {
+          labels: [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "Mei",
+            "Jun",
+            "Jul",
+            "Agu",
+            "Sep",
+            "Okt",
+            "Nov",
+          ],
+          datasets: [
+            {
+              label: "Kehadiran (%)",
+              data: [78, 82, 75, 85, 88, 80, 83, 79, 86, 82, 82],
+              borderColor: "rgba(54, 162, 235, 1)",
+              backgroundColor: "rgba(54, 162, 235, 0.2)",
+              tension: 0.1,
+            },
+          ],
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+            },
+          },
+        },
+      });
+
+      // Immunization chart
+      const immCtx = document
+        .getElementById("immunizationChart")
+        .getContext("2d");
+      const immChart = new Chart(immCtx, {
+        type: "doughnut",
+        data: {
+          labels: ["DPT", "Polio", "Campak", "Hepatitis B", "BCG"],
+          datasets: [
+            {
+              label: "Jumlah Imunisasi",
+              data: [42, 38, 15, 18, 11],
+              backgroundColor: [
+                "rgba(255, 99, 132, 0.8)",
+                "rgba(54, 162, 235, 0.8)",
+                "rgba(255, 206, 86, 0.8)",
+                "rgba(75, 192, 192, 0.8)",
+                "rgba(153, 102, 255, 0.8)",
+              ],
+              borderWidth: 1,
+            },
+          ],
+        },
+      });
+
+      // Growth chart
+      const growthCtx = document.getElementById("growthChart").getContext("2d");
+      const growthChart = new Chart(growthCtx, {
+        type: "bar",
+        data: {
+          labels: ["Normal", "Gizi Buruk", "Gizi Kurang", "Berat Lebih"],
+          datasets: [
+            {
+              label: "Jumlah Balita",
+              data: [124, 3, 8, 2],
+              backgroundColor: [
+                "rgba(75, 192, 192, 0.2)",
+                "rgba(255, 99, 132, 0.2)",
+                "rgba(255, 206, 86, 0.2)",
+                "rgba(153, 102, 255, 0.2)",
+              ],
+              borderColor: [
+                "rgba(75, 192, 192, 1)",
+                "rgba(255, 99, 132, 1)",
+                "rgba(255, 206, 86, 1)",
+                "rgba(153, 102, 255, 1)",
+              ],
+              borderWidth: 1,
+            },
+          ],
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true,
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
